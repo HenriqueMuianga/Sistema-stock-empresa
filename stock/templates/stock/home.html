@@ -1,0 +1,96 @@
+{% extends 'stock/base.html' %}
+
+{% block title %}Início - Sistema Stock{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Cards de Estatísticas -->
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Total Produtos</h5>
+                <h2>{{ total_produtos }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Itens em Stock</h5>
+                <h2>{{ total_estoque }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Baixo Estoque</h5>
+                <h2>{{ produtos_baixo_estoque.count }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-secondary">
+            <div class="card-body">
+                <h5 class="card-title">Produtos Recentes</h5>
+                <h2>{{ produtos_recentes_count }}</h2>
+                <small>(últimos 7 dias)</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lista de Produtos -->
+<div class="card mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4>📦 Lista de Produtos</h4>
+        <a href="{% url 'adicionar_produto' %}" class="btn btn-primary">+ Novo Produto</a>
+    </div>
+    <div class="card-body">
+        {% if produtos %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Quantidade</th>
+                        <th>Preço</th>
+                        <th>Data de Criação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for produto in produtos %}
+                    <tr class="{% if produto.quantidade < 5 %}table-warning{% endif %}">
+                        <td>{{ produto.nome }}</td>
+                        <td>
+                            <span class="badge {% if produto.quantidade > 10 %}bg-success{% elif produto.quantidade > 5 %}bg-warning{% else %}bg-danger{% endif %}">
+                                {{ produto.quantidade }}
+                            </span>
+                        </td>
+                        <td>{{ produto.preco }} MT</td>
+                        <td>
+                            <small class="text-muted">
+                                {{ produto.data_criacao|date:"d/m/Y" }}
+                            </small>
+                        </td>
+                        <td>
+                            <a href="{% url 'detalhes_produto' produto.id %}" class="btn btn-sm btn-outline-primary">
+                                Ver Detalhes
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <h5>Nenhum produto cadastrado</h5>
+            <p class="text-muted">Comece adicionando seu primeiro produto!</p>
+            <a href="{% url 'adicionar_produto' %}" class="btn btn-primary">Adicionar Primeiro Produto</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'stock/base.html' %}
+
+{% block title %}{{ produto.nome }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>📋 Detalhes do Produto</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>{{ produto.nome }}</h5>
+                        <p class="text-muted">Informações básicas do produto</p>
+                        
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                                <strong>Quantidade em Stock:</strong>
+                                <span class="badge {% if produto.quantidade > 10 %}bg-success{% elif produto.quantidade > 5 %}bg-warning{% else %}bg-danger{% endif %} float-end">
+                                    {{ produto.quantidade }} unidades
+                                </span>
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Preço de Venda:</strong>
+                                <span class="float-end">{{ produto.preco }} MT</span>
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Data de Criação:</strong>
+                                <span class="float-end">{{ produto.data_criacao|date:"d/m/Y H:i" }}</span>
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Última Atualização:</strong>
+                                <span class="float-end">{{ produto.data_ultima_atualizacao|date:"d/m/Y H:i" }}</span>
+                            </li>
+                            {% if produto.data_ultima_movimentacao %}
+                            <li class="list-group-item">
+                                <strong>Última Movimentação:</strong>
+                                <span class="float-end">{{ produto.data_ultima_movimentacao|date:"d/m/Y H:i" }}</span>
+                            </li>
+                            {% endif %}
+                            <li class="list-group-item">
+                                <strong>Status:</strong>
+                                <span class="float-end">
+                                    {% if produto.quantidade > 10 %}
+                                        🟢 Estoque Normal
+                                    {% elif produto.quantidade > 5 %}
+                                        🟡 Estoque Médio
+                                    {% else %}
+                                        🔴 Estoque Baixo
+                                    {% endif %}
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{% url 'home' %}" class="btn btn-primary">← Voltar para Lista</a>
+                    <a href="/admin/stock/produto/{{ produto.id }}/change/" 
+                       class="btn btn-outline-secondary" target="_blank">
+                        ✏️ Editar no Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
